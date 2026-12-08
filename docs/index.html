@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="有来有往 Friends：一个个人社交智能体的工程案例。"><meta name="color-scheme" content="light"><title>有来有往 Friends · AI 产品工程案例</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="labs.js"></script></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar"><div class="wrap top"><a class="brand" href="#main"><img src="mark.svg" alt="" width="32" height="32">有来有往 <small>FRIENDS</small></a><nav aria-label="章节"><a href="#experience">体验</a><a href="#architecture">架构</a><a href="#engineering">技术</a><a href="#lab">实验</a><a href="#evolution">演化</a></nav></div></header>
+<main id="main">
+<section class="wrap hero">
+<div><p class="kicker">PRODUCT CASE STUDY <span> / </span> 01</p><h1>让每一段值得珍惜的关系，<br>都有再次发生的可能。</h1><p class="lead">有来有往是一个个人社交智能体。它记住朋友原话和相处片段，在合适的时候帮你想起一个人、一件事，也探索人与人之间还没发生的可能性。</p><div class="links"><a class="primary" href="#experience">体验产品</a><a class="secondary" href="#architecture">探索技术实现 <span aria-hidden="true">↗</span></a></div></div>
+<aside class="note" aria-label="虚构产品示例"><p class="kicker">一张虚构的朋友卡</p><div class="person"><span aria-hidden="true">林</span><div><strong>小林</strong><small>你曾记下</small></div></div><blockquote>「最近膝盖不舒服，跑步先停一停。等缓过来想试试游泳。」</blockquote><hr><div class="note-row"><span>事实</span> 跑步暂时停了</div><div class="note-row"><span>计划</span> 想试游泳，还没开始</div><small class="footnote">保留原话；区分已发生和还没发生。</small></aside>
+</section>
+<section id="experience" class="wrap section">
+<div class="section-title"><p class="kicker">01 / EXPERIENCE · 30 秒</p><h2>不是缺一款聊天工具</h2><p>我们会忘记想联系谁、不知道怎么开口，也会忘记相处中值得记下的小事。Friends 不替你发消息，而是让你更容易迈出第一步。</p></div>
+<div class="grid thirds"><article><p class="kicker">REMEMBER</p><h3>记住</h3><p>不用填关系表。随手记一句，保留原文，再更新对应的资料摘要。</p></article><article><p class="kicker">RECALL</p><h3>想起</h3><p>「聊聊」给一组轮换的好友和参考开场，不把展示或复制当成联系。</p></article><article><p class="kicker">DISCOVER</p><h3>发现</h3><p>现版能用原文提出有出处的单人机会；开放的多人关系想象力是下一步。</p></article></div>
+</section>
+<section id="architecture" class="wash section">
+<div class="wrap"><div class="section-title"><p class="kicker">02 / ARCHITECTURE · 3 分钟</p><h2>模型判断含义，程序约束结果</h2><p>这是帮助理解产品的分层图，不是仓库目录的一对一映射。展开层级看输入、输出和边界。</p></div>
+<div class="architecture">
+<details open><summary><span>01</span> 交互层 <small>微信小程序 / 独立 Web / ChatGPT MCP</small></summary><p><b>输入 → 输出：</b>自由记录、浏览一张卡或发起会话查询 → 本地界面、可复制建议、受授权工具响应。微信和 Web 有界面；ChatGPT 对话库使用授权查询与预览确认，不把浏览器库当成自己的数据源。</p></details>
+<details><summary><span>02</span> 记忆层 <small>原文 / 摘要 / 偏好</small></summary><p><b>输入 → 输出：</b>用户保存的一句话 → 原始记录、可更新的好友档案、偏好与来源。原文不由模型摘要覆盖。对应记一笔、资料整理、来源引用与备份模块。三种入口各自存储，不实时同步。</p></details>
+<details><summary><span>03</span> 认知层 <small>语义选择 / 上下文 / 好友调度</small></summary><p><b>输入 → 输出：</b>可用来源、当天候选与风格 → 按规则圈定人选和材料，再由模型形成理解或文案。调度、验证和版本判断由程序做；模型不授予权限，也不决定谁已被联系。</p></details>
+<details><summary><span>04</span> 行动层 <small>开场 / 更新资料 / 呈现机会</small></summary><p><b>输入 → 输出：</b>生成结果和当前权限 → 显示、编辑、复制或确认写入。模型可以指出缺少能力，但不能自行执行外部操作。删除、撤权以后，不再用对应来源呈现当前卡片。</p></details>
+<details><summary><span>05</span> 适应层 <small>反馈 / 归因 / 复盘</small></summary><p><b>输入 → 输出：</b>风格选择、明确纠正、固定及实际行为事件 → 当前建议或后续定向使用的线索；浏览与沉默不被当作好恶。长期自主进化属于待验证方向。</p></details>
+</div>
+<h3 class="flows-title">三条实际数据流</h3>
+<div class="grid thirds">
+<article><h3>写下一句话</h3><ol><li>先在当前库保存原文</li><li>模型判断涉及哪些栏目</li><li>只比较相关旧值与新线索</li><li>检查版本和来源，再更新摘要</li></ol><a href="#memory">深读记忆 →</a></article>
+<article><h3>打开「聊聊」</h3><ol><li>获取当日稳定分组</li><li>构建关系、素材和风格上下文</li><li>复用有效库存，只准备缺口</li><li>微信视口进入记展示；聊天推送记渠道送达</li></ol><a href="#scheduling">深读调度 →</a></article>
+<article><h3>打开「发现」</h3><ol><li>采集可使用的记录和资料</li><li>模型提出解释、时机与机会</li><li>绑定出处，呈现或等待</li><li>根据出现的新记录和授权反馈再判断</li></ol><a href="#discovery">深读发现 →</a></article>
+</div></div>
+</section>
+<section id="engineering" class="wrap section"><div class="section-title"><p class="kicker">03 / ENGINEERING · 30 分钟</p><h2>七个值得追问的技术决定</h2><p>每篇从问题讲到实现和局限。所述机制以对应版本与入口为边界；单项验证不是产品价值证明。</p></div>
+<div class="chapters">
+<details id="memory"><summary><span>01</span> 长期记忆与增量更新 <small>已实现</small></summary>
+<div class="chapter"><h3>为什么先保存原话，再整理？</h3><p>文本向量可以帮忙找相似片段，但不会告诉你「愿望」是否变成了「发生过」。直接重写整张档案还容易用一条新笔记覆盖仍然有效的信息。</p><h4>实现</h4><p>自由记录独立保存。第一阶段由模型选择可能受影响的栏目；第二阶段仅把新增片段和相关旧值给模型，合并或提出差异。程序保留来源，检查好友身份和异步更新状态；不清楚的冲突保留原文与旧值，不擅自补齐。代码路径：微信的资料整理、好友卡与记录模块，服务端网关处理语义任务。</p><h4>如何验证，仍缺什么</h4><p>检查增量输入范围、奔跑→暂停的事实、尚未开始的游泳计划和过期任务。模型可能理解错隐含矛盾；现有证据不能给出增量方案的线上 Token 节省比例。</p><a href="#memory-lab">试做一次记忆更新 →</a></div></details>
+<details id="scheduling"><summary><span>02</span> 好友推荐与公平调度 <small>已实现</small></summary>
+<div class="chapter"><h3>最有理由，不等于该一直占满首页</h3><p>旧方案按素材、可信联系间隔、近几次展示降权，做加权无放回抽样。随机方法能减少重样，但没有一个「最迟轮到」的时间。</p><h4>实现</h4><p>每日最多九位、三组。每组三席先留两席给最久未展示的人，再选有当下契机的人；没有契机则继续轮换。同日计划稳定，话题被屏蔽不等于好友停推。记录渠道有语义差异：微信视口可见才记，插件定时消息渠道接受才回执，后者不证明已读。代码路径：微信每日批次、曝光记录与两端的轮换核心。</p><h4>如何验证，仍缺什么</h4><p>虚构 100 人、固定候选、每天都展示时，按每天至少 6 个轮换席可得到 17 天上界；每次仅展示首组三席时，按至少 2 个轮换席为 50 天上界。它不是现实等候承诺。撤权、人员变化或当日没打开会改变结果。</p><a href="#rotation-lab">调整人数与每天展示几组 →</a></div></details>
+<details id="context"><summary><span>03</span> 上下文工程与个性化表达 <small>已实现</small></summary>
+<div class="chapter"><h3>提示词不是整库转储</h3><p>信息堆得多，可能淡化关键约束；只给关键词，又容易让开场变成泛泛套话。</p><h4>实现</h4><p>构建当前好友相关的联系人资料和记录，同时纳入可用的本人资料与场景。用简洁度、活泼度两维选少量表达例句；提示区分开场口吻与可以作为事实使用的来源。将已知姓名和可识别电话在外送前替换，但这不是匿名化承诺。代码路径：上下文构建、表达风格、开场准备与网关提示词。</p><h4>如何验证，仍缺什么</h4><p>切换材料，看哪些事实允许出现；切换风格，看同一意图如何换说法。拒绝引用无依据内容。真实模型表达质量需要实测，本网站使用展示样例，不报告模拟的 Token 或延迟。</p><a href="#context-lab">对照材料、口吻和样例 →</a></div></details>
+<details id="discovery"><summary><span>04</span> OODA 发现智能体 <small>单人首版 / 多人探索</small></summary>
+<div class="chapter"><h3>能不能发现一个原本没意识到的机会？</h3><p>词频、图谱能显示关联线索，却不能判断它有没有意义、现在是否合适。现版的观察、判断、选择和呈现是一次认知循环，不是四次模型调用。</p><h4>实现</h4><p>现版从允许使用的单人资料选证据，在一轮定向返回机会、等待或结束。保存出处和当时判断；有新材料或纠正时可重新定向；已撤权记录不可重新打开作为当前的依据。代码路径：发现的选材、OODA 判断、行动交接与工作台复盘。</p><h4>验证与边界</h4><p>演前希望别被打气，应该等待；演后出现新记录才重新判断。「三个人都喜欢桃酥，可以一起试吃」是未来方向，不是当前线上多人检测结果。相似不能代替授权，当前原句核验与历史复盘又是不同边界。</p><a href="#ooda-lab">切换证据，看看猜想何时应该撤回 →</a></div></details>
+<details id="adaptive"><summary><span>05</span> 反馈与自适应软件 <small>部分实现 / 长期增益待验证</small></summary>
+<div class="chapter"><h3>只记录反馈，不等于学会了什么</h3><p>风格可设置，卡片可评价或调整，复盘能区分展示、固定、续写和实际保存。程序保留事件语义；不能把沉默当拒绝，也不能把复制当成功。</p><h4>实现与取舍</h4><p>表达配置有明确范围，反馈优先用于具体素材或方向。遗传算法的启发在于：尝试和验证要分开，局部优化不能吞掉事实正确性、预算和安全护栏。这里没有把赞踩接成强化学习，也不自动上线改写全局策略。</p><h4>如何验证，仍缺什么</h4><p>后续应比较同预算的无学习与有学习两版，留出未见案例，单独核对明确纠正和真实结果。现阶段没有证据表明用户会因此长期形成不同软件能力。</p><a href="#ooda-lab">试一次明确纠正 →</a></div></details>
+<details id="systems"><summary><span>06</span> AI 系统工程 <small>有限补缺 / 版本 / 回滚</small></summary>
+<div class="chapter"><h3>不让一个慢请求拖着整个页面走</h3><p>整批替换会让模型的一个失败抹掉已可用结果。无限重试会放大成本；迟到结果还可能覆盖用户刚更正的资料。</p><h4>实现</h4><p>先读有效库存，再提交有界任务；部分成功先落盘、缺的再补，保留已有有效卡。标识任务与版本，验证回执及来源，再接受结果。提示词与评估案例按版本管理。代码路径：开场准备、异步任务、有效库存、网关及部署流程。</p><h4>故障实例</h4><p>真机传大图曾在客户端显示连接失败，旧验收只覆盖较小的合成输入。工程改为分段传输、校验完整性，处理后清理暂存，并补上较大的虚构夹具与重试回归。这个案例不说明生产故障率，也不是模型质量证据。</p><a href="#stock-lab">注入一次部分失败 →</a></div></details>
+<details id="platforms"><summary><span>07</span> 跨平台与 MCP <small>三种入口 / 数据独立</small></summary>
+<div class="chapter"><h3>共享规则，不共享朋友库</h3><p>微信原生页面连本机库与网关；独立 Web 可复用产品规则，但浏览器库独立；ChatGPT 会话通过 MCP 工具访问另外的、受身份和授权约束的会话库。</p><h4>实现</h4><p>复用可测试的业务规则，平台适配负责存储、身份与展示。ChatGPT 可查找及读取允许的资料；需要写入的路径先预览，再确认。备份由拥有者在私有管理台操作，手动导入不是实时同步。公开宣传站不连接其中任何数据库。</p><h4>如何验证，仍缺什么</h4><p>覆盖跨账号拒绝、重试不重写、撤权后不读、备份合并不覆盖。目录能发现一个工具不等于手机实测已过，浏览器表现也不等于 ChatGPT 宿主模型用量可核算。</p><a href="#evidence">查看证据分级 →</a></div></details>
+</div></section>
+<section id="lab" class="wash section"><div class="wrap"><div class="section-title"><p class="kicker">04 / INTERACTIVE LAB</p><h2>自己拨动一个变量</h2><p>所有输入都是独立虚构的，在浏览器本地运行。L1 是概念或历史流程的预设演示；轮换实验使用独立实现的规则，在 240 组虚构输入上与生产轮换模块逐项对照。实验不是线上流量，也未复制私有模块。</p></div>
+<div class="grid labs">
+<article id="memory-lab"><p class="kicker">LAB 01 · L1</p><h3>先找栏目，再更新</h3><label for="memory-scenario">新增记录</label><select id="memory-scenario"><option value="knee">膝盖不舒服，暂停跑步，想试游泳</option><option value="swam">昨天第一次去游泳</option><option value="unknown">听朋友说她可能换了住处</option></select><pre id="memory-out" aria-live="polite">选择一条记录查看处理过程。</pre></article>
+<article id="rotation-lab"><p class="kicker">LAB 02 · 本地可复算模拟</p><h3>谁一直没轮到？</h3><div class="controls"><label>好友数 <input id="people" type="number" min="9" max="500" value="100"></label><label>模拟天数 <input id="days" type="number" min="1" max="100" value="17"></label><label>每日可见组 <select id="groups"><option value="3">3 组</option><option value="1">1 组</option><option value="2">2 组</option></select></label><label>机会分布 <select id="density"><option value="5">每 5 人一例</option><option value="2">每 2 人一例</option><option value="0">无机会</option></select></label></div><div id="rotation-out" aria-live="polite"></div><small>固定人群与种子；对照是旧算法原理的简化版，不是历史完整实现。「最长未展示」包含从第 1 天仍未出现的人。</small></article>
+<article id="context-lab"><p class="kicker">LAB 03 · L1</p><h3>看样例如何随依据改变</h3><div class="controls"><label><input id="has-note" type="checkbox" checked> 有好友兴趣</label><label><input id="has-shared" type="checkbox"> 有共同经历</label><label for="style-brief">简洁度</label><select id="style-brief"><option value="short">高</option><option value="full">低</option></select><label for="style-bright">活泼度</label><select id="style-bright"><option value="calm">低</option><option value="bright">高</option></select></div><pre id="context-out" aria-live="polite">更改材料或表达风格查看示意。</pre></article>
+<article id="ooda-lab"><p class="kicker">LAB 04 · L1 / 未来猜想</p><h3>桃酥局，还是巧合？</h3><label for="ooda-scenario">新观察</label><select id="ooda-scenario"><option value="support">三人都明确说喜欢桃酥</option><option value="counter">其中一人只是替同事代买</option><option value="withdraw">一条记录撤回授权</option><option value="noaction">有人明确表示不想认识新人</option></select><pre id="ooda-out" aria-live="polite">切换观察，查看同一个猜想如何变化。</pre></article>
+<article id="stock-lab"><p class="kicker">LAB 05 · L1</p><h3>先保留成功项</h3><label for="stock-scenario">模拟运行条件</label><select id="stock-scenario"><option value="partial">部分成功，尚有重试额度</option><option value="late">结果到达前，资料已更新</option><option value="limit">缺货，预算已用完</option><option value="warm">已有有效库存</option></select><pre id="stock-out" aria-live="polite">切换情况查看卡片状态和请求数。</pre></article>
+</div></div></section>
+<section id="evidence" class="wrap section"><div class="section-title"><p class="kicker">05 / EVIDENCE</p><h2>什么已经验证，什么没有</h2><p>证据按版本标注。以下数字公开的是条件和结论，不包含原始资料、私有地址或内部运行详情。</p></div>
+<div class="grid thirds">
+<article><p class="kicker">自动回归 · 历史基线</p><h3>826 项</h3><p>2026-11-26 的微信技术回归记录，含本地与 CI 运行。只说明当时断言通过；不是最新提交、真机使用率或模型准确率。</p></article>
+<article><p class="kicker">固定虚构输入 · 历史对照</p><h3>57–60% / 50%</h3><p>2026-11-18 的提示词精简记录：聊天任务的系统提示词字符量、全量整理的系统提示词字符量分别减少约 57–60% 和 50%。测的是字符，不是实际 Token、费用或延迟。</p></article>
+<article><p class="kicker">确定性行为 · 轮换版本</p><h3>17 / 50 天</h3><p>2026-12-07 的隔离 100 人场景（微信 2874a26、插件 2a889dc）。每天连续展示三组或只展示首组，两种情景分别用至少 6 或至少 2 个轮换席估算上界。不是对真实用户的承诺。</p></article>
+</div>
+<div class="strip"><strong>一个值得保留的反例</strong><p>把有资料的朋友排前面，短期确实更容易写出具体开场。但长期重复会让丰富的朋友越来越常见，也会隐去记得少的人。解法不是再调高一个权重，而是把「适合今天」和「一直没看到」拆成不同席位。</p></div>
+</section>
+<section id="evolution" class="wash section"><div class="wrap"><div class="section-title"><p class="kicker">06 / EVOLUTION</p><h2>产品变了，因为问题变了</h2></div><ol class="timeline">
+<li><strong>联系人，再到记忆助手</strong><p>结构化表单方便查，但对用户是劳动。把输入改成自由原句，再按来源整理。</p></li>
+<li><strong>被动记忆，再到主动想起</strong><p>存了也未必用。用「聊聊」给一个开口机会，同时以轮换缓解长期不展示。</p></li>
+<li><strong>给一句话，再到判断时机</strong><p>有素材也可能不该现在联系。单人发现增加出处、等待和反馈修正。</p></li>
+<li><strong>关系想象力与软件演化 · 探索中</strong><p>希望未来能看见多人之间的新可能。超级连接者是长期结果，不是设定给用户的 KPI；用同预算实验检验增益，不靠故事或指标口号。</p></li>
+</ol></div></section>
+<section id="philosophy" class="wrap section"><div class="grid halves"><div><p class="kicker">07 / PHILOSOPHY</p><h2>软件适应人</h2><p>原话与判断分开。允许未知、等待和不行动。让智能创造选择，再把决定留给人；新的策略如果不能被验证，就不要假装在进化。</p></div><div class="strip"><p class="kicker">ABOUT THE BUILDER</p><h3>从银行软件开发到 AI 产品实践</h3><p>计算机与软件方向硕士，研究过遗传算法和进化计算。Friends 是独立 AI 产品实践：从关系体验定义问题，借助 AI 协作把假设做成可测试的软件，再用证据决定保留什么。</p></div></div></section>
+</main><footer><div class="wrap top"><strong>有来有往 · FRIENDS</strong><span>案例演示不收集访客资料，也不会联系任何人。</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
